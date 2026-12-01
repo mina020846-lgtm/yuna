@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>Information Gap 工作單生成器</title>
+  <style>
+    body { font-family: sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+    input, textarea { width: 100%; padding: 8px; margin: 6px 0 14px; font-size: 16px; }
+    button { padding: 10px 18px; font-size: 16px; cursor: pointer; margin-right: 8px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    .card { border: 1px solid #ccc; padding: 16px; border-radius: 6px; background: #fafafa; }
+    @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+    @media print { button, input, textarea, label, h1, p.noprint { display: none; } }
+  </style>
+</head>
+<body>
+  <h1>Information Gap 工作單生成器</h1>
+  <p class="noprint">每行輸入一組「項目：A知道的內容｜B知道的內容」，系統會自動分成 A 卷與 B 卷，並可按「列印工作單」。</p>
+
+  <label>活動主題</label>
+  <input id="topic" placeholder="例如：週末約會行程表" />
+
+  <label>資訊配對（每行一組，用「：」與「｜」分隔）</label>
+  <textarea id="pairs" rows="5">時間：週六下午 2 點｜？
+地點：？｜捷運中山站出口
+要帶的東西：雨傘｜？</textarea>
+
+  <button onclick="buildSheet()">生成 A/B 工作單</button>
+  <button onclick="window.print()">列印／存成 PDF</button>
+
+  <div class="grid">
+    <div class="card">
+      <h2 id="titleA">Student A 工作單</h2>
+      <ul id="listA"><li>尚未生成</li></ul>
+    </div>
+    <div class="card">
+      <h2 id="titleB">Student B 工作單</h2>
+      <ul id="listB"><li>尚未生成</li></ul>
+    </div>
+  </div>
+
+  <script>
+    function buildSheet() {
+      const topic = document.getElementById("topic").value.trim() || "資訊差練習";
+      const lines = document.getElementById("pairs").value.split("\n").map(s => s.trim()).filter(Boolean);
+      const listA = document.getElementById("listA");
+      const listB = document.getElementById("listB");
+
+      document.getElementById("titleA").textContent = `${topic} — Student A`;
+      document.getElementById("titleB").textContent = `${topic} — Student B`;
+      listA.innerHTML = "";
+      listB.innerHTML = "";
+
+      lines.forEach(line => {
+        const [labelPart, restPart] = line.split("：");
+        if (!restPart) return;
+        const [valA, valB] = restPart.split("｜");
+
+        const liA = document.createElement("li");
+        liA.textContent = `${labelPart.trim()}：${(valA || "？").trim()}`;
+        listA.appendChild(liA);
+
+        const liB = document.createElement("li");
+        liB.textContent = `${labelPart.trim()}：${(valB || "？").trim()}`;
+        listB.appendChild(liB);
+      });
+    }
+  </script>
+</body>
+</html>
