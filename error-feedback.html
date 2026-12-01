@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>學生偏誤診斷與回饋生成器</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+    input, select { width: 100%; padding: 8px; margin: 6px 0 14px; font-size: 16px; }
+    button { padding: 10px 18px; font-size: 16px; cursor: pointer; margin-right: 8px; }
+    pre { background: #f4f4f4; padding: 14px; white-space: pre-wrap; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>學生偏誤診斷與回饋生成器</h1>
+
+  <label>偏誤類型</label>
+  <select id="errType">
+    <option value="語序偏誤">語序偏誤</option>
+    <option value="補語使用偏誤">補語使用偏誤</option>
+    <option value="量詞／詞彙搭配偏誤">量詞／詞彙搭配偏誤</option>
+  </select>
+
+  <label>學生寫出或說出的句子</label>
+  <input id="wrongSent" placeholder="例如：我昨天買了一本書在書店。" />
+
+  <label>建議的正確說法</label>
+  <input id="rightSent" placeholder="例如：我昨天在書店買了一本書。" />
+
+  <button onclick="genFeedback()">生成回饋評語</button>
+  <button onclick="copyFeedback()">一鍵複製</button>
+
+  <h3>老師批改回饋：</h3>
+  <pre id="result">請先填寫上方欄位並按「生成回饋評語」。</pre>
+
+  <script>
+    function genFeedback() {
+      const type = document.getElementById("errType").value;
+      const wrong = document.getElementById("wrongSent").value.trim() || "（未填錯句）";
+      const right = document.getElementById("rightSent").value.trim() || "（未填正確句）";
+
+      const text = `這題主要屬於「${type}」。\n` +
+                   `你的句子：「${wrong}」\n` +
+                   `自然且正確的說法：「${right}」\n` +
+                   `小提醒：先試著唸一遍正確句子，再自己造一個類似的句子練習看看！`;
+      document.getElementById("result").textContent = text;
+    }
+
+    function copyFeedback() {
+      const text = document.getElementById("result").textContent;
+      navigator.clipboard.writeText(text).then(() => alert("已複製回饋！"));
+    }
+  </script>
+</body>
+</html>
