@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>課文聽力／閱讀理解出題器</title>
+  <style>
+    body { font-family: sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+    input, textarea { width: 100%; padding: 8px; margin: 6px 0 14px; font-size: 16px; }
+    button { padding: 10px 18px; font-size: 16px; cursor: pointer; margin-right: 8px; }
+    pre { background: #f4f4f4; padding: 14px; white-space: pre-wrap; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>課文聽力／閱讀理解出題器</h1>
+
+  <label>題目</label>
+  <input id="q" placeholder="例如：主角為什麼決定今天坐捷運？" />
+
+  <label>選項 A</label>
+  <input id="a" placeholder="例如：因為外面在下大雨" />
+
+  <label>選項 B</label>
+  <input id="b" placeholder="例如：因為捷運比較便宜" />
+
+  <label>正確答案（A 或 B）</label>
+  <input id="ans" placeholder="例如：A" />
+
+  <button onclick="makeQuiz()">生成題目與解答</button>
+  <button onclick="copyQuiz()">一鍵複製</button>
+
+  <h3>產出內容：</h3>
+  <pre id="result">請先填寫上方欄位並按「生成題目與解答」。</pre>
+
+  <script>
+    function makeQuiz() {
+      const q = document.getElementById("q").value.trim() || "（未填題目）";
+      const a = document.getElementById("a").value.trim() || "（未填選項 A）";
+      const b = document.getElementById("b").value.trim() || "（未填選項 B）";
+      const ans = document.getElementById("ans").value.trim() || "（未填答案）";
+
+      const text = `【理解測驗題】\n` +
+                   `題目：${q}\n` +
+                   `（A）${a}\n` +
+                   `（B）${b}\n\n` +
+                   `【教師解答】\n` +
+                   `正確答案：${ans}`;
+      document.getElementById("result").textContent = text;
+    }
+
+    function copyQuiz() {
+      const text = document.getElementById("result").textContent;
+      navigator.clipboard.writeText(text).then(() => alert("已複製測驗題！"));
+    }
+  </script>
+</body>
+</html>
