@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>生詞示意表徵圖／影片提示詞生成器</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+    input, select, textarea { width: 100%; padding: 8px; margin: 6px 0 14px; font-size: 16px; }
+    button { padding: 10px 18px; font-size: 16px; cursor: pointer; margin-right: 8px; }
+    pre { background: #f4f4f4; padding: 14px; white-space: pre-wrap; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>生詞示意表徵圖／影片提示詞生成器</h1>
+
+  <label>目標生詞</label>
+  <input id="word" placeholder="例如：塞車 / 猶豫" />
+
+  <label>產出類型</label>
+  <select id="type">
+    <option value="示意圖（AI 生圖提示詞）">示意圖（AI 生圖提示詞）</option>
+    <option value="短影片（分鏡與動作提示詞）">短影片（分鏡與動作提示詞）</option>
+  </select>
+
+  <label>畫面風格</label>
+  <select id="style">
+    <option value="明亮清楚的扁平插畫風，適合教學投影片">明亮清楚的扁平插畫風，適合教學投影片</option>
+    <option value="溫馨寫實日常攝影風">溫馨寫實日常攝影風</option>
+    <option value="可愛日系漫畫分鏡風">可愛日系漫畫分鏡風</option>
+  </select>
+
+  <label>補充情境（可不填）</label>
+  <textarea id="scene" rows="2" placeholder="例如：早上八點上班尖峰時刻"></textarea>
+
+  <button onclick="makeVisual()">生成提示詞</button>
+  <button onclick="copyVisual()">一鍵複製</button>
+
+  <h3>產出的視覺提示詞：</h3>
+  <pre id="result">請先填寫上方欄位並按「生成提示詞」。</pre>
+
+  <script>
+    function makeVisual() {
+      const word = document.getElementById("word").value.trim() || "（未填生詞）";
+      const type = document.getElementById("type").value;
+      const style = document.getElementById("style").value;
+      const scene = document.getElementById("scene").value.trim();
+
+      let text = `請為華語生詞「${word}」設計視覺輔助素材（${type}）。\n` +
+                 `視覺風格：${style}\n` +
+                 `要求：畫面重點明確，一眼能看出詞義，避免在圖中出現多餘文字干擾。`;
+      if (scene) {
+        text += `\n情境補充：${scene}`;
+      }
+      document.getElementById("result").textContent = text;
+    }
+
+    function copyVisual() {
+      const text = document.getElementById("result").textContent;
+      navigator.clipboard.writeText(text).then(() => alert("已複製視覺提示詞！"));
+    }
+  </script>
+</body>
+</html>
