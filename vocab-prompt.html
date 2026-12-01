@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>生詞簡報製作提示詞生成器</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+    input, select, textarea { width: 100%; padding: 8px; margin: 6px 0 14px; font-size: 16px; }
+    button { padding: 10px 18px; font-size: 16px; cursor: pointer; margin-right: 8px; }
+    pre { background: #f4f4f4; padding: 14px; white-space: pre-wrap; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>生詞簡報製作提示詞生成器</h1>
+
+  <label>生詞</label>
+  <input id="word" placeholder="例如：猶豫" />
+
+  <label>詞性</label>
+  <input id="pos" placeholder="例如：動詞 / 副詞" />
+
+  <label>程度</label>
+  <select id="level">
+    <option value="入門／基礎">入門／基礎</option>
+    <option value="進階">進階</option>
+    <option value="高階">高階</option>
+  </select>
+
+  <label>補充說明（例句、易混淆詞等，可不填）</label>
+  <textarea id="note" rows="3" placeholder="例如：容易跟「懷疑」搞混"></textarea>
+
+  <button onclick="makePrompt()">生成提示詞</button>
+  <button onclick="copyPrompt()">一鍵複製</button>
+
+  <h3>產出的提示詞：</h3>
+  <pre id="result">請先填寫上方欄位並按「生成提示詞」。</pre>
+
+  <script>
+    function makePrompt() {
+      const word = document.getElementById("word").value.trim() || "（未填生詞）";
+      const pos = document.getElementById("pos").value.trim() || "（未填詞性）";
+      const level = document.getElementById("level").value;
+      const note = document.getElementById("note").value.trim();
+
+      let text = `你是對外華語教學助教，請幫我製作「${word}」的教學簡報內容。\n` +
+                 `學生程度：${level}\n` +
+                 `詞性：${pos}\n` +
+                 `請包含：1. 情境導入 2. 詞義與詞性說明 3. 2～3個生活化例句 4. 課堂小練習。`;
+      if (note) {
+        text += `\n額外要求：${note}`;
+      }
+      document.getElementById("result").textContent = text;
+    }
+
+    function copyPrompt() {
+      const text = document.getElementById("result").textContent;
+      navigator.clipboard.writeText(text).then(() => alert("已複製提示詞！"));
+    }
+  </script>
+</body>
+</html>
