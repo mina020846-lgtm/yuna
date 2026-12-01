@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>語法點簡報製作提示詞生成器</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+    input, select, textarea { width: 100%; padding: 8px; margin: 6px 0 14px; font-size: 16px; }
+    button { padding: 10px 18px; font-size: 16px; cursor: pointer; margin-right: 8px; }
+    pre { background: #f4f4f4; padding: 14px; white-space: pre-wrap; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>語法點簡報製作提示詞生成器</h1>
+
+  <label>語法點／句型</label>
+  <input id="grammar" placeholder="例如：把字句 / 結果補語" />
+
+  <label>學生程度</label>
+  <select id="level">
+    <option value="初級">初級</option>
+    <option value="中級">中級</option>
+    <option value="高級">高級</option>
+  </select>
+
+  <label>想放入的例句或常見偏誤（可不填）</label>
+  <textarea id="note" rows="3" placeholder="例如：學生常把受詞放在動詞後面"></textarea>
+
+  <button onclick="makePrompt()">生成提示詞</button>
+  <button onclick="copyPrompt()">一鍵複製</button>
+
+  <h3>產出的提示詞：</h3>
+  <pre id="result">請先填寫上方欄位並按「生成提示詞」。</pre>
+
+  <script>
+    function makePrompt() {
+      const grammar = document.getElementById("grammar").value.trim() || "（未填語法點）";
+      const level = document.getElementById("level").value;
+      const note = document.getElementById("note").value.trim();
+
+      let text = `你是對外華語教學助教，請幫我設計「${grammar}」的語法教學簡報大綱與逐頁內容。\n` +
+                 `學生程度：${level}\n` +
+                 `請包含：1. 生活情境導入 2. 句型結構與語意說明 3. 正例與偏誤對比 4. 課堂口語／筆頭練習題。`;
+      if (note) {
+        text += `\n補充要求：${note}`;
+      }
+      document.getElementById("result").textContent = text;
+    }
+
+    function copyPrompt() {
+      const text = document.getElementById("result").textContent;
+      navigator.clipboard.writeText(text).then(() => alert("已複製提示詞！"));
+    }
+  </script>
+</body>
+</html>
